@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko-KR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>color-board bear</title>
+  </head>
+  <body>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: #2c3e50;
+        color: white;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+
+      #color-board {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+      }
+
+      #board {
+        width: 260px;
+        height: 260px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        /* 3D 뒤집힘이 자연스럽게 보이도록 원근 추가 */
+        perspective: 800px;
+      }
+
+      /* 회전용 래퍼: 곰돌이 전체를 감싸고 3D 뒤집기 */
+      .bear-wrapper {
+        width: 180px;
+        height: 150px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transform-style: preserve-3d;
+        animation: bearRotate 4s linear infinite;
+      }
+
+      /* 곰돌이 얼굴 모양 + 살짝 통통 튀는 애니메이션 + 색 변경 */
+      .bear {
+        width: 180px;
+        height: 150px;
+        position: relative;
+        border-radius: 70% 70% 60% 60%;
+        animation:
+          bearBounce 1.4s ease-in-out infinite,
+          bearColor 4s linear infinite;
+      }
+
+      /* 양쪽 귀 */
+      .bear::before,
+      .bear::after {
+        content: "";
+        position: absolute;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background-color: inherit; /* 얼굴 색 따라감 */
+        top: -25px;
+      }
+
+      .bear::before {
+        left: 20px;
+      }
+
+      .bear::after {
+        right: 20px;
+      }
+
+      /* 통통 튀는 애니메이션 (위아래) */
+      @keyframes bearBounce {
+        0% {
+          transform: translateY(0) scale(1);
+        }
+        30% {
+          transform: translateY(-6px) scale(1.05);
+        }
+        60% {
+          transform: translateY(0) scale(1.02);
+        }
+        100% {
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      /* 곰돌이 전체가 Y축 기준으로 뒤집히는 회전 */
+      @keyframes bearRotate {
+        0% {
+          transform: rotateY(0deg);
+        }
+        50% {
+          transform: rotateY(180deg); /* 뒤집힌 상태(뒷면) */
+        }
+        100% {
+          transform: rotateY(360deg); /* 다시 정면 */
+        }
+      }
+
+      /* 색이 천천히 바뀌는 애니메이션 */
+      @keyframes bearColor {
+        0% {
+          background-color: pink;
+        }
+        33% {
+          background-color: yellow;
+        }
+        66% {
+          background-color: skyblue;
+        }
+        100% {
+          background-color: pink;
+        }
+      }
+    </style>
+
+    <div id="color-board">
+      <div id="board">
+        <!-- 뒤집히면서 색이 자동으로 바뀌는 곰돌이 -->
+        <div class="bear-wrapper">
+          <div class="bear"></div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+  .blue {
+    background-color: blue;
+    color: white;
+  }
+</style>
+ 
+<button>Make me BLUE!</button>
+ 
+<script>
+  const myBtn = document.querySelector('button');
+ 
+  myBtn.addEventListener('click', function () {
+    // myBtn.classList.add("blue"); // 클래스를 추가합니다.
+    // myBtn.classList.remove("blue"); // 클래스를 제거합니다.
+    myBtn.classList.toggle('blue'); // 클래스를 토글합니다.
+    console.log(myBtn.classList.contains('blue')); // 클래스가 있는지 확인합니다.
+  });
+</script>
+<body>
+    <ul id="member-list">
+        <li>라이캣</li>
+        <li>빙키</li>
+        <li>개리</li>
+        <li>뮤라</li>
+    </ul>
+    <script>
+        const getItems = document.getElementsByTagName('li');
+        const queryItems = document.querySelectorAll('li');
+
+        console.log(getItems);
+        console.log(queryItems);
+    </script>
+    <button>Click me!</button>
+ 
+<script>
+  const myBtn = document.querySelector('button');
+ 
+  myBtn.addEventListener('click', function () {
+    alert('Hello World!');
+  });
+
+  button.addEventListener('click', () => {
+  console.log('버튼 클릭!');
+});
+box.addEventListener('dblclick', () => {
+  box.classList.toggle('zoom');
+});
+box.addEventListener('mousedown', () => console.log('눌렀다'));
+box.addEventListener('mouseup', () => console.log('뗐다'));
+
+document.addEventListener('mousemove', (e) => {
+  console.log(e.clientX, e.clientY);
+});
+box.addEventListener('mouseover', () => box.classList.add('hover'));
+box.addEventListener('mouseout', () => box.classList.remove('hover'));
+
+box.addEventListener('mouseenter', () => console.log('한 번만 들어옴'));
+box.addEventListener('mouseleave', () => console.log('한 번만 나감'));
+
+input.addEventListener('keydown', (e) => {
+  console.log('누른 키:', e.key);
+});
+
+input.addEventListener('keyup', (e) => {
+  console.log('뗀 키:', e.key);
+});
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault(); // 새로고침 막기
+  console.log('폼 제출!');
+});
+
+select.addEventListener('change', (e) => {
+  console.log('선택 값:', e.target.value);
+});
+
+input.addEventListener('input', (e) => {
+  counter.textContent = e.target.value.length;
+});
+
+input.addEventListener('focus', () => {
+  input.classList.add('focused');
+});
+input.addEventListener('blur', () => {
+  input.classList.remove('focused');
+});
+
+window.addEventListener('load', () => {
+  console.log('이미지까지 다 로드 완료!');
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  console.log('DOM 준비 완료');
+});
+
+window.addEventListener('resize', () => {
+  console.log(window.innerWidth, window.innerHeight);
+});
+
+window.addEventListener('scroll', () => {
+  console.log(window.scrollY);
+});
+
+element.addEventListener('touchstart', () => console.log('터치 시작'));
+element.addEventListener('touchmove', () => console.log('터치 중'));
+element.addEventListener('touchend', () => console.log('터치 끝'));
+
+draggable.addEventListener('dragstart', () => console.log('드래그 시작'));
+draggable.addEventListener('drag', () => console.log('드래그 중'));
+draggable.addEventListener('dragend', () => console.log('드래그 끝'));
+
+dropZone.addEventListener('dragover', (e) => e.preventDefault()); // 필수!
+dropZone.addEventListener('drop', (e) => {
+  e.preventDefault();
+  console.log('여기에 드롭됨!');
+});
+const myBtn = document.querySelector('button');
+myBtn.style.backgroundColor = 'blue';
+myBtn.style.color = 'white';
+myBtn.style.borderRadius = '8px';
+myBtn.style.backgroundColor = 'tomato';
+myBtn.style.padding = '12px 20px';
+myBtn.style.fontSize = '18px';
+
+Object.assign(myBtn.style, {
+  backgroundColor: 'blue',
+  color: 'white',
+  padding: '10px 16px',
+  borderRadius: '999px'
+});
+
+myBtn.classList.add('btn-primary');
+myBtn.addEventListener('click', () => {
+  myBtn.style.width = '200px';
+});
+myBtn.addEventListener('mouseenter', () => {
+  myBtn.style.backgroundColor = '#3651b8';
+});
+
+myBtn.addEventListener('mouseleave', () => {
+  myBtn.style.backgroundColor = '';
+});
+<button>Change Image</button>
+<img
+  src="https://paullab.co.kr/images/weniv-licat.png"
+  alt="라이캣"
+  id="image"
+/>
+</script>
+
+</body>
+
+</html>

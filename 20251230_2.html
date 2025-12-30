@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko-KR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+</head>
+<body>
+    <img
+  class="terran battle-cruiser"
+  src="battle-cruiser.png"
+  data-ship-id="324"
+  data-weapons="laser"
+  data-health="400"
+  data-mana="250"
+/>
+<script>
+  const img = document.querySelector('img');
+  console.log(img.dataset);
+  console.log(img.dataset.shipId);
+</script>
+<input type="text" id="inp-text" />
+<button type="button" class="submit-btn">요소 추가하기</button>
+<ul id="result"></ul>
+ 
+<script>
+  const result = document.getElementById('result');
+  const inpText = document.getElementById('inp-text');
+  const submitBtn = document.querySelector('.submit-btn');
+ 
+  submitBtn.addEventListener('click', () => {
+    result.innerHTML += `<li>${inpText.value}</li>`;
+  });
+</script>
+<div id="example">
+  이것은 <strong>굵은</strong> <br />텍스트입니다.
+  <span style="display: none;">숨겨진 텍스트</span>
+  <script>
+    console.log('스크립트');
+    const example = document.getElementById
+  </script>
+ 
+</div>
+ 
+<script>
+  const example = document.getElementById('example');
+  console.log(example.innerText);
+</script>
+</body>
+</html>

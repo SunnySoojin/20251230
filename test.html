@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ko-KR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Bears</title>
+  </head>
+  <body>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: #2c3e50;
+        color: white;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+
+      h1 {
+        margin-bottom: 20px;
+        font-size: 22px;
+      }
+
+      /* 3D 공간 */
+      .scene {
+        width: 320px;
+        height: 260px;
+        perspective: 1000px; /* 3D 깊이감 */
+        margin-bottom: 24px;
+      }
+
+      /* 회전하는 캐러셀 래퍼 */
+      .carousel {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        transform-style: preserve-3d;
+        transition: transform 0.8s ease;
+      }
+
+      /* 하나의 아이템(곰돌이 한 마리씩) */
+      .rotate {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 220px;
+        height: 220px;
+        margin: 20px auto;
+        right: 0;
+        left: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      /* 곰돌이 얼굴 모양 + 살짝 통통 튀는 애니메이션 */
+      .bear {
+        width: 180px;
+        height: 150px;
+        position: relative;
+        border-radius: 70% 70% 60% 60%;
+        animation: bearBounce 1.4s ease-in-out infinite;
+      }
+
+      .bear-pink {
+        background-color: pink;
+      }
+
+      .bear-yellow {
+        background-color: #ffeb3b;
+      }
+
+      .bear-skyblue {
+        background-color: skyblue;
+      }
+
+      .bear-purple {
+        background-color: purple;
+      }
+
+      .bear-brown {
+        background-color: #8d6e63; /* 브라운 */
+      }
+
+      /* 곰돌이 귀 */
+      .bear::before,
+      .bear::after {
+        content: "";
+        position: absolute;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background-color: inherit; /* 얼굴 색 따라감 */
+        top: -25px;
+      }
+
+      .bear::before {
+        left: 20px;
+      }
+
+      .bear::after {
+        right: 20px;
+      }
+
+      /* 곰이 살짝 통통 튀는 애니메이션 */
+      @keyframes bearBounce {
+        0% {
+          transform: translateY(0) scale(1);
+        }
+        30% {
+          transform: translateY(-6px) scale(1.05);
+        }
+        60% {
+          transform: translateY(0) scale(1.02);
+        }
+        100% {
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      /* 컨트롤 버튼 */
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+      }
+
+      .controls button {
+        min-width: 110px;
+        height: 46px;
+        border: none;
+        border-radius: 999px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 14px;
+        background-color: #f5f5f5;
+        color: #333;
+        transition: transform 0.1s ease, box-shadow 0.15s ease;
+      }
+
+      .controls button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      .controls button:active {
+        transform: translateY(0);
+        box-shadow: none;
+      }
+    </style>
+
+    <h1>3D Bears</h1>
+
+    <div class="scene">
+      <div class="carousel" id="carousel">
+        <div class="carousel-item" data-index="0">
+          <div class="bear bear-pink">
+          </div>
+        </div>
+        <div class="carousel-item" data-index="1">
+          <div class="bear bear-yellow">
+          </div>
+        </div>
+        <div class="carousel-item" data-index="2">
+          <div class="bear bear-skyblue">
+          </div>
+        </div>
+        <div class="carousel-item" data-index="3">
+          <div class="bear bear-purple">
+          </div>
+        </div>
+        <div class="carousel-item" data-index="4">
+          <div class="bear bear-brown">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="btn-p">Pink</button>
+      <button id="btn-y">Yellow</button>
+      <button id="btn-s">Skyblue</button>
+      <button id="btn-purple">Purple</button>
+      <button id="btn-brown">Brown</button>
+    </div>
+
+    <script>
+      const carousel = document.getElementById("carousel");
+      const items = document.querySelectorAll(".carousel-item");
+
+      const btnP = document.getElementById("btn-p");
+      const btnY = document.getElementById("btn-y");
+      const btnS = document.getElementById("btn-s");
+      const btnPurple = document.getElementById("btn-purple");
+      const btnBrown = document.getElementById("btn-brown");
+
+      const itemCount = items.length; // 5마리
+      const angleStep = 360 / itemCount;
+      const radius = 260; // 회전 반경
+
+      let currentIndex = 0;
+
+      // 3D 원형 배치
+      items.forEach((item, index) => {
+        const angle = angleStep * index;
+        item.style.transform =
+          "rotateY(" + angle + "deg) translateZ(" + radius + "px)";
+      });
+
+      function updateCarousel() {
+        const angle = -currentIndex * angleStep;
+        carousel.style.transform =
+          "translateZ(-200px) rotateY(" + angle + "deg)";
+      }
+
+      // 버튼 → 특정 인덱스로 회전 
+      btnP.addEventListener("click", () => {
+        currentIndex = 0;
+        updateCarousel();
+      });
+
+      btnY.addEventListener("click", () => {
+        currentIndex = 1;
+        updateCarousel();
+      });
+
+      btnS.addEventListener("click", () => {
+        currentIndex = 2;
+        updateCarousel();
+      });
+
+      btnPurple.addEventListener("click", () => {
+        currentIndex = 3;
+        updateCarousel();
+      });
+
+      btnBrown.addEventListener("click", () => {
+        currentIndex = 4;
+        updateCarousel();
+      });
+
+      // 초기 위치 세팅
+      updateCarousel();
+    </script>
+  </body>
+</html>
